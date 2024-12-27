@@ -1,0 +1,28 @@
+#### Sample Schema:
+
+```yaml
+tasks:
+  task1:
+    commands:
+      - command: |
+          echo $FOO
+          echo $BAR
+        ignore_errors: false
+        verbose: true
+      - command: wel
+        ignore_errors: true
+        verbose: true
+      - command: echo $BAR
+        ignore_errors: false
+        verbose: true
+    depends_on:
+      - name: task1
+    description: This is a task
+    labels: {}
+    environment:
+      FOO: bar
+    env_file:
+      - test.env
+
+```
+
