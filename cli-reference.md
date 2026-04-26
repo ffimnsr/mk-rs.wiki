@@ -53,6 +53,7 @@ mk run --dry-run build
 mk run --force build
 mk run --json-events build
 mk run --label area=ci
+mk run --fzf
 ```
 
 Notes:
@@ -60,6 +61,8 @@ Notes:
 - `--dry-run` prints resolved plan only.
 - `--force` bypasses task cache.
 - `--json-events` emits newline-delimited execution events.
+- `--fzf` chooses task name with `fzf` or `sk` before execution.
+- `--fzf` is task selection only; it is separate from command `interactive: true`.
 - Label-selected tasks run in deterministic sorted order.
 
 ## `mk plan`
