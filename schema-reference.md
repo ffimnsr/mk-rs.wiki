@@ -22,7 +22,7 @@ secrets:
   secrets_path: []
 use_npm: true | { package_manager: pnpm, work_dir: web }
 use_cargo: true | { work_dir: . }
-container_runtime: auto | docker | podman
+container_runtime: auto | docker | nerdctl | podman
 include:
   - extra.tasks.yaml
   - name: more.tasks.yaml
@@ -183,7 +183,7 @@ Field notes:
 - `image`: container image name.
 - `container_command`: argv array run inside container.
 - `mounted_paths`: bind mounts. Relative host paths resolve from config dir when mount looks like filesystem path.
-- `runtime`: `auto`, `docker`, or `podman`.
+- `runtime`: `auto`, `docker`, `nerdctl`, or `podman`.
 
 ### 5. `container_build`
 
