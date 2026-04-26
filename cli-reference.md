@@ -17,7 +17,7 @@ schema
 
 ## `mk init`
 
-Create sample YAML config.
+Create sample config. Format follows output extension.
 
 ```bash
 mk init

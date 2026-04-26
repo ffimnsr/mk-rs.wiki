@@ -16,7 +16,7 @@ From release binary: download release from GitHub, then place `mk` on `PATH`.
 mk init
 ```
 
-`mk init` writes YAML only. Supported output paths: `.yaml` or `.yml`.
+`mk init` writes sample configs for `.yaml`, `.yml`, `.toml`, `.json`, and `.lua`.
 
 ## First file
 
