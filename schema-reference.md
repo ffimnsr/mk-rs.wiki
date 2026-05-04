@@ -82,6 +82,13 @@ tasks:
       - Cargo.lock
     outputs:
       - target/debug/my-bin
+    matrix:
+      os:
+        - linux
+        - macos
+      arch:
+        - x86_64
+        - aarch64
     ignore_errors: false
     verbose: true
     commands:
@@ -111,6 +118,7 @@ Optional:
 - `cache`: `{ enabled }`.
 - `inputs`: files/globs affecting cache fingerprint.
 - `outputs`: produced files used by cache validation.
+- `matrix`: task variants to execute (e.g. `{ os: [linux, macos] }`).
 - `ignore_errors`: task-level default.
 - `verbose`: task-level default.
 

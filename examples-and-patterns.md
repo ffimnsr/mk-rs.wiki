@@ -177,7 +177,7 @@ Hints:
 - `use_cargo: true` adds commands like `build`, `test`, `clippy`, `fmt`.
 - Generated task names can collide with manual names. Plan naming early.
 
-## Includes and extends
+## Extends
 
 Base file:
 
@@ -190,17 +190,41 @@ Child file:
 
 ```yaml
 extends: base.tasks.yaml
-include:
-  - ci.tasks.yaml
-  - name: local.tasks.yaml
-    overwrite: true
 ```
 
 Pattern:
 
 - Use `extends` for one parent config.
-- Use `include` for extra bundles.
-- Use `overwrite: true` only when replacement intentional.
+- Loading a config that declares `include` fails fast (deprecated and unsupported).
+
+## Matrix task variants
+
+```yaml
+tasks:
+  build:
+    matrix:
+      os:
+        - linux
+        - macos
+      arch:
+        - x86_64
+        - aarch64
+    environment:
+      TARGET_OS: ${{ matrix.os }}
+      TARGET_ARCH: ${{ matrix.arch }}
+    commands:
+      - command: echo "Building for $TARGET_OS ($TARGET_ARCH)"
+```
+
+```bash
+mk run build --set os=linux --set arch=x86_64
+mk plan build --set os=macos
+```
+
+Hints:
+
+- Use `--set KEY=VALUE` to filter matrix runs. Repeatable; all must match.
+- Matrix values are available in templates as `${{ matrix.KEY }}`.
 
 ## Secrets in env
 

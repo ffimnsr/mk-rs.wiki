@@ -13,6 +13,8 @@ secrets
 update
 clean-cache
 schema
+doctor
+watch
 ```
 
 ## `mk init`
@@ -41,6 +43,7 @@ Notes:
 
 - `--plain` removes table headers.
 - `--json` good for tooling.
+- `--no-color` disables colored output.
 - `--label` accepts `KEY` or `KEY=VALUE`.
 
 ## `mk run`
@@ -54,6 +57,7 @@ mk run --force build
 mk run --json-events build
 mk run --label area=ci
 mk run --fzf
+mk run --set os=linux --set arch=x86_64
 ```
 
 Notes:
@@ -63,6 +67,7 @@ Notes:
 - `--json-events` emits newline-delimited execution events.
 - `--fzf` chooses task name with `fzf` or `sk` before execution.
 - `--fzf` is task selection only; it is separate from command `interactive: true`.
+- `--set` filters matrix task variants by `KEY=VALUE`. Repeatable; all must match.
 - Label-selected tasks run in deterministic sorted order.
 
 ## `mk plan`
@@ -73,9 +78,10 @@ Show resolved execution plan.
 mk plan build
 mk plan build --json
 mk plan --label area=ci
+mk plan --set os=linux
 ```
 
-Use when debugging deps, command shape, container runtime choice, work dirs.
+Use when debugging deps, command shape, container runtime choice, work dirs, or matrix variants.
 
 ## `mk validate`
 
@@ -86,7 +92,7 @@ mk validate
 mk validate --json
 ```
 
-Use before CI adoption. Validation catches graph, parallel, label, and secret-setting problems.
+Use before CI adoption. Validation catches graph, parallel, label, matrix, and secret-setting problems.
 
 ## `mk schema`
 
@@ -130,15 +136,62 @@ mk clean-cache
 
 Use when cache state suspect or after output layout change.
 
+## `mk doctor`
+
+Diagnose mk setup and configuration.
+
+```bash
+mk doctor
+```
+
+Useful for checking environment, runtimes, and secret vaults configuration.
+
+## `mk watch`
+
+Watch files and re-run a task on changes.
+
+```bash
+mk watch build
+mk watch build -- --some-flag
+mk watch --label area=ci
+mk watch build --path src/ --path Cargo.toml --debounce 500ms --clear
+```
+
+Notes:
+
+- `--path` overrides watched paths (repeatable; defaults to task inputs when absent).
+- `--debounce` sets duration for filesystem event coalescing (e.g. 500ms, 1s, 2.5s).
+- `--clear` clears terminal before each rerun (default: append output).
+
 ## `mk secrets`
 
 Secret management root command. Full flow in [Secrets and Vault](secrets-and-vault).
 
+### Vault commands
+
+```bash
+mk secrets vault init-vault
+mk secrets vault store-secret app/token
+mk secrets vault list-secrets
+mk secrets vault show-secret app/token
+mk secrets vault purge-secret app/token
+mk secrets vault export-secret app/token
+```
+
+### Key commands
+
+```bash
+mk secrets key generate-key
+mk secrets key list-keys
+mk secrets key purge-key <key_name>
+mk secrets key export-key <key_name>
+mk secrets key import-key
+```
+
+### Other secret commands
+
 ```bash
 mk secrets doctor
-mk secrets init-vault
-mk secrets list-keys
-mk secrets export-secret app/token
 ```
 
 ## Config selection

@@ -41,9 +41,11 @@ Default config lookup order:
 
 - Task shorthand or full object schema.
 - Local commands, nested tasks, container run, container build.
-- Dependencies, preconditions, labels.
+- Dependencies, preconditions, labels, and matrix variants.
 - Plan output, validation, JSON events.
 - Incremental cache with `inputs` and `outputs`.
+- File watching and automatic re-runs with `mk watch`.
+- System diagnostics with `mk doctor`.
 - Secret vault with built-in PGP or system `gpg`.
 - Generated tasks from `package.json` and Cargo command set.
 
